@@ -295,20 +295,29 @@ async function loadStats(){
   if(!token){setStatus('gcStatus','GoatCounter API 토큰을 먼저 넣어 주세요.','err');return}
   localStorage.setItem('pickmetrip-gc-token',token);
   setStatus('gcStatus','분석을 불러오는 중이에요…');
-  const end=new Date();end.setMinutes(0,0,0);end.setHours(end.getHours()+1);
+  const end=new Date();end.setMinutes(0,0,0);
   const start=new Date(end.getTime()-periodDays*24*3600*1000);
-  const qs='?start='+encodeURIComponent(start.toISOString())+'&end='+encodeURIComponent(end.toISOString());
-  const headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'};
+  const fmt=d=>d.toISOString().replace(/\.\d{3}Z$/,'Z');
+  const qs='?start='+encodeURIComponent(fmt(start))+'&end='+encodeURIComponent(fmt(end));
+  const headers={'Authorization':'Bearer '+token};
+  async function gcGet(path){
+    let r;
+    try{r=await fetch('https://pickmetrip.goatcounter.com/api/v0'+path,{headers:headers})}
+    catch(e){throw new Error('네트워크 오류로 GoatCounter에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.')}
+    let data=null;try{data=await r.json()}catch(e){}
+    if(!r.ok){
+      let detail='';
+      if(data&&typeof data.error==='string')detail=data.error;
+      else if(data&&data.errors)detail=Object.keys(data.errors).map(k=>k+': '+(Array.isArray(data.errors[k])?data.errors[k].join(', '):data.errors[k])).join(' / ');
+      if(r.status===401||r.status===403)throw new Error('토큰이 맞지 않거나 권한이 없어요. (오류 '+r.status+(detail?': '+detail:'')+') GoatCounter에서 만든 API 토큰인지, Read statistics 권한이 있는지 확인해 주세요.');
+      throw new Error('GoatCounter 서버 오류예요. (오류 '+r.status+(detail?': '+detail:'')+') 잠시 뒤 다시 눌러 보세요.');
+    }
+    return data||{};
+  }
   try{
-    const [rTotal,rHits,rRefs]=await Promise.all([
-      fetch('https://pickmetrip.goatcounter.com/api/v0/stats/total'+qs,{headers:headers}),
-      fetch('https://pickmetrip.goatcounter.com/api/v0/stats/hits'+qs+'&limit=100',{headers:headers}),
-      fetch('https://pickmetrip.goatcounter.com/api/v0/stats/toprefs'+qs+'&limit=20',{headers:headers}).catch(()=>null)
-    ]);
-    if(rTotal.status===401||rHits.status===401||rTotal.status===403||rHits.status===403)throw new Error('auth');
-    if(!rTotal.ok||!rHits.ok)throw new Error('http');
-    const total=await rTotal.json(),hits=(await rHits.json()).hits||[];
-    let refs=[];try{if(rRefs&&rRefs.ok)refs=(await rRefs.json()).stats||[]}catch(e){}
+    const total=await gcGet('/stats/total'+qs);
+    const hits=(await gcGet('/stats/hits'+qs+'&limit=100')).hits||[];
+    let refs=[];try{refs=(await gcGet('/stats/toprefs'+qs+'&limit=20')).stats||[]}catch(e){refs=[]}
     const clicks=total.total_events||0;
     const visits=Math.max(0,(total.total||0)-clicks);
     const home=hits.find(h=>!h.event&&(h.path==='/'||h.path===''));
@@ -359,9 +368,7 @@ async function loadStats(){
     setStatus('gcStatus','최근 '+periodDays+'일 분석이에요.','ok');
   }catch(e){
     $('statsOut').innerHTML='';
-    setStatus('gcStatus',e.message==='auth'
-      ?'토큰이 맞지 않아요. GoatCounter에서 만든 API 토큰인지 확인해 주세요.'
-      :'브라우저에서 분석을 불러오지 못했어요. GoatCounter 대시보드에서 확인해 주세요: https://pickmetrip.goatcounter.com','err');
+    setStatus('gcStatus',(e&&e.message?e.message:'분석을 불러오지 못했어요.')+' 자세한 분석은 GoatCounter 대시보드에서도 볼 수 있어요: https://pickmetrip.goatcounter.com','err');
   }
 }
 
