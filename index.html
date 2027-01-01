@@ -202,17 +202,72 @@ button:active{color:#fff}
 .prin{border-radius:14px;padding:10px 14px}
 .prin h3{margin:3px 0;font-size:16px}
 .prin p{font-size:13.5px;line-height:1.5}
+
+/* 2027-01-01 재수정: 캐릭터 히어로 가시성 + dice 글자색 + 문의 폼 */
+.hero::after{background:linear-gradient(180deg,rgba(6,26,31,.16) 0%,transparent 38%,rgba(6,26,31,.55) 100%)}
+.hero img.bg{z-index:0}
+.hero h1,.hero .sub,.hero .brand{text-shadow:0 2px 14px rgba(6,26,31,.55)}
+@media(max-width:640px){.hero-in{padding:72px 0 36px}.hero h1{font-size:38px}.searchbox{padding:14px}}
+#dice,#dice:hover,#dice:active,#dice:focus,#dice:focus-visible,#dice:visited,
+.random button#dice,.random button#dice:hover,.random button#dice:active,.random button#dice:focus{
+  background:#eef4f3;color:#2b2f33;border:2px solid #2b2f33}
+#dice:focus-visible{outline:3px solid #2b2f33;outline-offset:2px}
+.faq-item{border-top:1px solid var(--border);padding:10px 0}
+.faq-item b{color:var(--text)}
+.faq-item p{margin:4px 0 0}
+.inq{margin-top:16px;border-top:2px solid var(--border);padding-top:16px}
+.inq label{display:block;font-weight:800;color:var(--text);margin:12px 0 6px;font-size:15px}
+.inq input,.inq textarea{width:100%;border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;color:#2b2f33;background:#fff}
+.inq textarea{min-height:120px;resize:vertical}
+.inq button{width:100%;min-height:54px;border:none;border-radius:999px;background:var(--sun);color:#fff;font-weight:800;font-size:16px;margin-top:16px}
+.inq button:active,.inq button:focus{background:var(--teal-deep);color:#fff}
+.inq .note{font-size:13px;color:var(--dim);margin-top:10px}
+.toast{white-space:normal;text-align:center;max-width:90vw}
+/* PICK FOR ME 결과 글씨 가독성 */
+.random .place,#placeDesc{color:#2b2f33;background:rgba(255,253,248,.96);text-shadow:none;max-width:560px;margin-left:auto;margin-right:auto}
+.random .place{padding:20px 22px 6px;border-radius:18px 18px 0 0}
+#placeDesc{margin-top:0;margin-bottom:0;padding:6px 22px 20px;border-radius:0 0 18px 18px;font-weight:600;line-height:1.6}
+.random .place:empty,#placeDesc:empty{display:none}
+
+/* 첫 화면: 제목은 밝은 배경에 진한 색, 캐릭터는 16:9 박스 안에 전신 표시 */
+.hero{display:block;min-height:0;color:var(--text);background:linear-gradient(180deg,#fff6e8 0%,#fdfcf9 78%);overflow:visible}
+.hero::after{display:none}
+.hero .hero-in{position:static;width:100%}
+.hero .hero-top{padding:30px 22px 20px}
+.hero .brand{color:var(--teal-deep)}
+.hero .badge{border:1px solid rgba(8,51,58,.28);background:#fff;color:var(--teal-deep);backdrop-filter:none}
+.hero h1{color:var(--teal-deep);text-shadow:none;font-size:clamp(40px,7.5vw,72px);margin:16px 0 10px}
+.hero h1 .hl{color:#08333a;box-shadow:inset 0 -12px 0 rgba(232,118,58,.38)}
+.hero .sub{color:#33474f;text-shadow:none;margin:0}
+.hero-media{position:relative;width:min(1080px,calc(100% - 32px));margin:0 auto;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#dcefe9,#fdeee3);box-shadow:0 18px 42px rgba(20,35,43,.16)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;animation:none;display:block}
+.hero .hero-bottom{padding:24px 22px 44px}
+.hero .btn.glass{border:2px solid var(--teal-deep);background:#fff;color:var(--teal-deep);backdrop-filter:none}
+.hero .btn.glass:active,.hero .btn.glass:focus,.hero .btn.glass:focus-visible{background:var(--teal-deep);color:#fff}
+.hero .searchbox{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;backdrop-filter:none;box-shadow:0 14px 32px rgba(8,51,58,.22)}
+.hero .hint{color:#d7e6e2}
+.hero .kw button{border:1px solid rgba(8,51,58,.3);background:#fff;color:var(--teal-deep)}
+.hero .kw button:active,.hero .kw button:focus{background:var(--teal);color:#fff}
+@media(max-width:640px){
+  .hero .hero-top{padding:24px 20px 16px}
+  .hero h1{font-size:40px}
+  .hero-media{width:calc(100% - 24px);border-radius:18px}
+  .hero .hero-bottom{padding:20px 20px 36px}
+  .hero .searchbox{padding:16px}
+}
 </style></head><body>
 <div class="topbar"><div class="wrap">
 <div class="topbar-in"><div class="profile"><img src="https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610645746.webp" alt="픽미트립 프로필" onerror="this.remove()"></div><nav class="langs" id="langs" aria-label="Language"></nav></div>
 <div class="disc" id="disc"></div>
 </div></div>
 
-<header class="hero" id="hero"><img class="bg" id="heroImg" alt="" onerror="this.remove()">
-<div class="wrap hero-in">
+<header class="hero" id="hero">
+<div class="wrap hero-in hero-top">
 <div class="brandrow"><div class="logo"><img src="https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610645746.webp" alt="픽미트립 프로필" onerror="this.remove()"></div><span class="brand">PickmeTrip · 픽미트립</span><span class="badge" id="heroBadge"></span></div>
 <h1 class="serif" id="heroTitle"></h1>
-<p class="sub" id="heroSub"></p>
+<p class="sub" id="heroSub"></p></div>
+<div class="hero-media"><img class="bg" id="heroImg" alt="픽미트립 여행 캐릭터"></div>
+<div class="wrap hero-in hero-bottom">
 <div class="btns"><a class="btn sun" href="https://link.inpock.co.kr/pickmetrip" target="_blank" rel="noopener" id="btnProfile"></a><a class="btn glass" href="#categories" id="btnCats"></a></div>
 <div class="searchbox"><label for="q" id="searchLabel"></label>
 <div class="searchrow"><input id="q" autocomplete="off"><button id="searchBtn"></button></div>
@@ -311,7 +366,7 @@ let curCat=CATORDER[0]; const byId={}; DATA.links.forEach(l=>byId[l.id]=l);
 const $=id=>document.getElementById(id);
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function emojiOf(t){const m=t.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u);return m?m[0]:'🔗'}
-function setHero(){const h=new Date().getHours();const s=HEROES.find(x=>h>=x.from&&h<x.to)||HEROES[2];$('heroBadge').textContent=s.badge;const img=$('heroImg');if(img){img.style.objectPosition=s.pos||'50% 50%';if(img.dataset.src!==s.img){img.dataset.src=s.img;img.src=s.img}}}
+function setHero(){const h=new Date().getHours();const s=HEROES.find(x=>h>=x.from&&h<x.to)||HEROES[2];$('heroBadge').textContent=s.badge;const img=$('heroImg');if(img&&img.dataset.src!==s.img){img.dataset.src=s.img;img.src=s.img}}
 function renderLangs(){$('langs').innerHTML='🌐 '+LANGS.map(([c,n])=>`<button data-lang="${c}" class="${c===lang?'on':''}">${n}</button>`).join('');
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('pickmetrip-lang',lang);applyLang()})}
 function applyLang(){const t=I18N[lang];document.documentElement.lang=lang==='tw'?'zh-TW':lang;
@@ -354,9 +409,31 @@ let picked=null;
 function pickPlace(){let p;do{p=PLACES[Math.floor(Math.random()*PLACES.length)]}while(p===picked&&PLACES.length>1);
 picked=p;$('place').textContent=p[0];$('placeDesc').textContent=p[1];$('dice').textContent=I18N[lang].dice2}
 $('dice').onclick=pickPlace;
-$('fab').onclick=()=>{$('faqBody').innerHTML=`<p><b>링크는 어떻게 찾나요?</b><br>릴스에 적힌 번호나 여행지 이름을 위 검색창에 넣어 보세요.</p><p><b>가격은 어디서 확인하나요?</b><br>최종 가격과 일정은 각 예약 페이지에서 확인해 주세요.</p><p><b>협업 문의</b><br><a href="#" id="faqMail" style="color:var(--sun);font-weight:800">ppmangchi@naver.com · 네이버 메일로 보내기</a></p>`;
+$('fab').onclick=()=>{$('faqBody').innerHTML=`
+<div class="faq-item"><b>Q. 링크는 어떻게 찾나요?</b><p>릴스에 적힌 번호나 여행지 이름을 첫 화면 검색창에 넣어 보세요. 1~40번도 검색할 수 있어요.</p></div>
+<div class="faq-item"><b>Q. 가격과 일정은 어디서 확인하나요?</b><p>표시 가격은 예약 시점에 따라 달라질 수 있어요. 최종 가격과 일정, 취소 조건은 각 예약 페이지에서 확인해 주세요.</p></div>
+<div class="faq-item"><b>Q. 링크가 안 열려요.</b><p>번호를 다시 확인해 검색해 보시고, 그래도 안 되면 아래 문의 칸에 번호와 함께 적어 주세요.</p></div>
+<div class="faq-item"><b>Q. 예약은 여기서 하나요?</b><p>아니요. 링크를 누르면 각 예약 사이트로 이동하고, 예약과 결제는 그곳에서 하시면 돼요.</p></div>
+<div class="faq-item"><b>Q. 협업 문의는 어떻게 하나요?</b><p>아래 칸에 내용을 적어 메일로 보내 주세요. ppmangchi@naver.com 으로 도착해요.</p></div>
+<div class="inq">
+<label for="inqName">이름 / 연락처 (선택)</label>
+<input id="inqName" autocomplete="name" placeholder="답장받을 이름이나 연락처">
+<label for="inqMsg">문의 내용</label>
+<textarea id="inqMsg" placeholder="궁금한 점을 적어 주세요. 링크 번호를 함께 적으면 더 빨리 확인할 수 있어요."></textarea>
+<button id="inqSend" type="button">메일로 보내기</button>
+<p class="note">버튼을 누르면 네이버 메일 쓰기 화면이 열리고, 문의 내용이 복사돼요. 메일 본문이 비어 있으면 붙여넣어 주세요.</p>
+</div>`;
 $('modal').classList.add('open');
-const fm=$('faqMail');if(fm)fm.onclick=e=>{e.preventDefault();if(navigator.clipboard)navigator.clipboard.writeText('ppmangchi@naver.com').catch(()=>{});toast(I18N[lang].copied);window.open('https://mail.naver.com/write/popup/?to=ppmangchi@naver.com','_blank')}};
+const send=$('inqSend');if(send)send.onclick=()=>{
+const name=$('inqName').value.trim();const msg=$('inqMsg').value.trim();
+if(!msg){toast('문의 내용을 적어 주세요');$('inqMsg').focus();return}
+const subject='[픽미트립 문의] '+(name?name+'님 문의':'홈페이지 문의');
+const body=(name?'이름/연락처: '+name+'\n\n':'')+msg+'\n\n- 픽미트립 홈페이지 문의하기에서 보냄';
+const text='받는 사람: ppmangchi@naver.com\n제목: '+subject+'\n\n'+body;
+try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>{})}catch(e){}
+toast('문의 내용이 복사됐어요. 메일에 붙여넣어 주세요');
+window.open('https://mail.naver.com/write/popup/?to='+encodeURIComponent('ppmangchi@naver.com')+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body),'_blank');
+}};
 $('closeModal').onclick=()=>$('modal').classList.remove('open');
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('open')});
 setHero();setInterval(setHero,60000);applyLang();
