@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>픽미트립 관리자</title>
+<style>
+:root{--bg:#fdfcf9;--card:#fff;--text:#14232b;--dim:#5b6d75;--border:#e5e0d5;--teal:#0d4f57;--teal-deep:#08333a;--sun:#e8763a;--chip:#eef4f3;--danger:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+header{background:var(--teal-deep);color:#fff;padding:22px 16px}
+header .in{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#d7e6e2;font-size:15px}
+section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin:18px 0}
+h2{margin:0 0 6px;font-size:22px;color:var(--teal-deep)}
+.note{color:var(--dim);font-size:15px;margin:4px 0 12px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=url],input[type=number],input[type=password],input[type=search]{width:100%;min-height:54px;border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:17px;background:#fff;color:var(--text)}
+button{min-height:54px;border-radius:999px;border:1.5px solid var(--teal);background:#fff;color:var(--teal-deep);font-size:17px;font-weight:800;padding:10px 22px;cursor:pointer}
+button.primary{background:var(--sun);border-color:var(--sun);color:#fff}
+button.teal{background:var(--teal);color:#fff}
+button.danger{border-color:var(--danger);color:var(--danger)}
+button.small{min-height:46px;font-size:15px;padding:7px 16px}
+button:disabled{opacity:.45}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.status{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:16px;display:none;white-space:pre-line}
+.status.show{display:block}.status.err{background:#fdecea;color:#7b1d14}.status.ok{background:#e6f4ea;color:#14532d}
+.item{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}
+.item img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--chip);flex:none}
+.item .main{flex:1;min-width:0}
+.item .ttl{font-weight:700;word-break:break-all}
+.item .meta{color:var(--dim);font-size:14px;word-break:break-all}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin:3px 4px 0 0;color:var(--teal-deep)}
+.numb{display:inline-block;background:var(--teal);color:#fff;border-radius:8px;padding:1px 9px;font-weight:800;margin-right:6px}
+.item .btns{display:flex;flex-direction:column;gap:8px;flex:none}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.cats label{display:flex;align-items:center;gap:10px;margin:0;border:1.5px solid var(--border);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer}
+.cats input{width:24px;height:24px;accent-color:var(--teal)}
+#editBox{border:2px solid var(--sun);border-radius:16px;padding:16px;margin:14px 0;display:none;background:#fffaf5}
+#editBox.show{display:block}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--border);padding:12px 16px;display:none}
+.savebar.show{display:block}
+.savebar .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.savebar button{flex:1;min-height:60px;font-size:19px}
+.dirty{font-weight:800;color:var(--sun);white-space:nowrap}
+.bigstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.bigstat{background:var(--chip);border-radius:16px;padding:16px;text-align:center}
+.bigstat .num{font-size:40px;font-weight:900;color:var(--teal-deep);line-height:1.15}
+.bigstat .lab{color:var(--dim);font-weight:700}
+.period{display:flex;gap:10px;margin:12px 0}
+.period button{flex:1}
+.period button.on{background:var(--teal);color:#fff}
+.chart{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:2px solid var(--border);padding-top:22px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar .v{font-size:12px;font-weight:800;color:var(--teal-deep)}
+.bar .col{width:78%;max-width:34px;background:linear-gradient(180deg,#ffb27d,var(--sun));border-radius:6px 6px 0 0;min-height:3px}
+.bar .cols{display:flex;align-items:flex-end;gap:2px;height:128px;width:100%;justify-content:center}
+.bar .cols .col{width:42%;max-width:14px}
+.bar .cols .ccol{background:linear-gradient(180deg,#2a9d8f,var(--teal))}
+.legend{display:flex;gap:16px;font-size:14px;font-weight:700;margin:6px 0}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.xlabels{display:flex;gap:4px;margin-top:6px}
+.xlabels span{flex:1;text-align:center;font-size:11px;color:var(--dim);min-width:0;overflow:hidden}
+.rank{margin:12px 0}
+.rank .rlabel{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.rank .rlabel b{word-break:break-all}
+.rank .track{height:20px;background:var(--chip);border-radius:999px;overflow:hidden;margin-top:4px}
+.rank .fill{height:100%;background:linear-gradient(90deg,var(--teal),#2a9d8f);border-radius:999px;min-width:3px}
+a{color:var(--teal);font-weight:700}
+details{margin-top:10px}summary{font-weight:800;cursor:pointer;padding:8px 0}
+ol{padding-left:22px}li{margin:6px 0}
+</style></head><body>
+<header><div class="in"><h1>픽미트립 관리자</h1><p>링크 추가·수정·삭제와 방문 분석을 여기서 해요.</p></div></header>
+<div class="wrap">
+
+<section>
+<h2>1. GitHub 토큰 넣기</h2>
+<p class="note">토큰은 이 휴대폰 브라우저에만 저장돼요. 다른 사람에게 알려주지 마세요.</p>
+<label for="ghToken">GitHub 토큰</label>
+<input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_... 또는 ghp_...">
+<div class="rowbtns">
+<button class="teal" id="loadBtn">링크 불러오기</button>
+<button id="ghForget">토큰 지우기</button>
+</div>
+<div class="status" id="ghStatus"></div>
+<details><summary>토큰 만드는 법</summary>
+<ol>
+<li>github.com에 로그인해요.</li>
+<li>오른쪽 위 프로필 사진 → Settings → 맨 아래 Developer settings로 가요.</li>
+<li>Personal access tokens → Fine-grained tokens → Generate new token을 눌러요.</li>
+<li>Repository access에서 Only select repositories를 고르고 pickmetrip.github.io 저장소만 선택해요.</li>
+<li>Permissions → Repository permissions → Contents를 Read and write로 바꿔요.</li>
+<li>Generate token을 누르고 나온 토큰을 복사해 위 칸에 붙여넣어요. (이 화면을 닫으면 다시 볼 수 없어요)</li>
+</ol></details>
+</section>
+
+<section>
+<h2>2. 링크 관리</h2>
+<p class="note" id="listNote">먼저 위에서 링크를 불러와 주세요.</p>
+<input type="search" id="q" placeholder="번호나 이름으로 찾기. 예: 106, 후쿠오카">
+<div class="rowbtns"><button class="primary" id="addBtn" disabled>＋ 새 링크 추가</button></div>
+
+<div id="editBox">
+<h2 id="editTitle">링크 수정</h2>
+<label for="fNum">번호 (없으면 비워 두세요)</label>
+<input type="number" id="fNum" inputmode="numeric" placeholder="예: 176">
+<label for="fTitle">제목</label>
+<input type="text" id="fTitle" placeholder="예: 176.[후쿠오카] ...">
+<label for="fUrl">주소 (URL)</label>
+<input type="url" id="fUrl" placeholder="https://...">
+<label for="fImg">썸네일 사진 주소 (없으면 비워 두세요)</label>
+<input type="url" id="fImg" placeholder="https://...jpg">
+<label>분류 (여러 개 고를 수 있어요)</label>
+<div class="cats" id="fCats"></div>
+<div class="rowbtns">
+<button class="primary" id="applyBtn">이 내용으로 적용</button>
+<button id="cancelBtn">취소</button>
+</div>
+<p class="note">적용한 뒤에는 맨 아래 ‘저장하기’를 눌러야 홈페이지에 반영돼요.</p>
+</div>
+
+<div id="list"></div>
+</section>
+
+<section>
+<h2>3. 방문 분석</h2>
+<p class="note">GoatCounter API 토큰을 넣으면 방문 수와 링크 클릭 순위를 숫자와 그래프로 보여줘요. 토큰은 이 브라우저에만 저장돼요.</p>
+<label for="gcToken">GoatCounter API 토큰</label>
+<input type="password" id="gcToken" autocomplete="off" placeholder="GoatCounter에서 만든 API 토큰">
+<div class="period">
+<button id="p7" class="on">최근 7일</button>
+<button id="p30">최근 30일</button>
+</div>
+<div class="rowbtns">
+<button class="teal" id="statsBtn">분석 보기</button>
+<button id="gcForget">토큰 지우기</button>
+</div>
+<div class="status" id="gcStatus"></div>
+<div id="statsOut"></div>
+<details><summary>GoatCounter 토큰 만드는 법</summary>
+<ol>
+<li><a href="https://pickmetrip.goatcounter.com" target="_blank" rel="noopener">pickmetrip.goatcounter.com</a>에 로그인해요.</li>
+<li>위쪽 메뉴에서 내 아이디(ppmangchi@)를 누르고 API를 골라요.</li>
+<li>새 API 토큰을 만들어 복사해 위 칸에 붙여넣어요.</li>
+</ol></details>
+<p class="note">자세한 분석은 <a href="https://pickmetrip.goatcounter.com" target="_blank" rel="noopener">GoatCounter 대시보드</a>에서 볼 수 있어요.</p>
+</section>
+</div>
+
+<div class="savebar" id="savebar"><div class="in">
+<span class="dirty" id="dirtyText"></span>
+<button class="primary" id="saveBtn">저장하기 (홈페이지에 반영)</button>
+</div></div>
+
+<script>
+const REPO='pickmetrip/pickmetrip.github.io';
+const CATS=['자쿠지·풀빌라','온천·료칸','국내 투어','국내 여행지','국내 맛집','해외 투어','해외 여행지','해외 맛집'];
+const $=id=>document.getElementById(id);
+let DATA=null, sha=null, dirty=false, editingId=null, periodDays=7;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setStatus(id,msg,kind){const el=$(id);el.textContent=msg;el.className='status show '+(kind||'')}
+function b64ToText(b64){const bin=atob(b64.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+function textToB64(text){const bytes=new TextEncoder().encode(text);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)}
+function ghHeaders(token){return {'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'}}
+function catsOf(id){return CATS.filter(c=>(DATA.cats[c]||[]).includes(id))}
+function markDirty(){dirty=true;$('savebar').classList.add('show');$('dirtyText').textContent='저장 안 됨'}
+
+async function loadLinks(){
+  const token=$('ghToken').value.trim();
+  if(!token){setStatus('ghStatus','GitHub 토큰을 먼저 넣어 주세요.','err');return}
+  localStorage.setItem('pickmetrip-gh-token',token);
+  setStatus('ghStatus','링크를 불러오는 중이에요…');
+  try{
+    const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/links.json',{headers:ghHeaders(token),cache:'no-store'});
+    if(r.status===404){
+      const r2=await fetch('links.json',{cache:'no-store'});
+      if(!r2.ok)throw new Error('notfound');
+      DATA=await r2.json();sha=null;
+      setStatus('ghStatus','GitHub에 아직 links.json이 없어서 홈페이지 파일로 시작해요. 저장하면 새로 만들어져요.','ok');
+    }else if(!r.ok){
+      throw new Error(r.status===401||r.status===403?'auth':'http'+r.status);
+    }else{
+      const j=await r.json();sha=j.sha;DATA=JSON.parse(b64ToText(j.content));
+      setStatus('ghStatus','불러왔어요. 링크 '+DATA.links.length+'개예요.','ok');
+    }
+    CATS.forEach(c=>{if(!Array.isArray(DATA.cats[c]))DATA.cats[c]=[]});
+    dirty=false;$('savebar').classList.remove('show');
+    $('addBtn').disabled=false;renderList();
+  }catch(e){
+    const msg=e.message==='auth'?'토큰이 맞지 않거나 권한이 없어요. 토큰과 Contents 권한(Read and write)을 확인해 주세요.'
+      :e.message==='notfound'?'links.json을 찾지 못했어요. index.html, admin.html, links.json을 GitHub에 먼저 올려 주세요.'
+      :'불러오지 못했어요. 인터넷 연결과 토큰을 확인해 주세요.';
+    setStatus('ghStatus',msg,'err');
+  }
+}
+
+function renderList(){
+  if(!DATA)return;
+  const q=$('q').value.trim().toLowerCase();
+  const items=DATA.links.slice().sort((a,b)=>{
+    const an=a.n==null?1e9:a.n,bn=b.n==null?1e9:b.n;
+    return an-bn||String(a.t).localeCompare(String(b.t));
+  }).filter(l=>!q||String(l.n||'').includes(q)||l.t.toLowerCase().includes(q)||l.u.toLowerCase().includes(q));
+  $('listNote').textContent='링크 '+DATA.links.length+'개'+(q?' · 찾은 링크 '+items.length+'개':'')+' · 번호순으로 보여줘요.';
+  $('list').innerHTML=items.length?items.map(l=>
+    '<div class="item">'+(l.img?'<img alt="" loading="lazy" src="'+esc(l.img)+'" onerror="this.remove()">':'')
+    +'<div class="main"><div class="ttl">'+(l.n!=null?'<span class="numb">'+esc(l.n)+'</span>':'')+esc(l.t)+'</div>'
+    +'<div>'+catsOf(l.id).map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div>'
+    +'<div class="meta">'+esc(l.u)+'</div></div>'
+    +'<div class="btns"><button class="small" data-edit="'+l.id+'">수정</button>'
+    +'<button class="small danger" data-del="'+l.id+'">삭제</button></div></div>'
+  ).join(''):'<p class="note">찾은 링크가 없어요.</p>';
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(Number(b.dataset.edit)));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLink(Number(b.dataset.del)));
+}
+
+function openEdit(id){
+  editingId=id;
+  const l=id==null?{n:'',t:'',u:'',img:''}:DATA.links.find(x=>x.id===id);
+  if(!l)return;
+  $('editTitle').textContent=id==null?'새 링크 추가':'링크 수정';
+  $('fNum').value=l.n==null?'':l.n;$('fTitle').value=l.t||'';$('fUrl').value=l.u||'';$('fImg').value=l.img||'';
+  const mine=id==null?[]:catsOf(id);
+  $('fCats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+esc(c)+'"'+(mine.includes(c)?' checked':'')+'>'+esc(c)+'</label>').join('');
+  $('editBox').classList.add('show');
+  $('editBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeEdit(){editingId=null;$('editBox').classList.remove('show')}
+
+function applyEdit(){
+  const title=$('fTitle').value.trim(),url=$('fUrl').value.trim(),img=$('fImg').value.trim();
+  const numRaw=$('fNum').value.trim();
+  if(!title){alert('제목을 적어 주세요.');return}
+  if(!/^https?:\/\//.test(url)){alert('주소는 https:// 로 시작하게 적어 주세요.');return}
+  const n=numRaw===''?null:parseInt(numRaw,10);
+  if(numRaw!==''&&isNaN(n)){alert('번호는 숫자로 적어 주세요.');return}
+  const chosen=Array.from(document.querySelectorAll('#fCats input:checked')).map(x=>x.value);
+  let id=editingId;
+  if(id==null){
+    id=Date.now();
+    DATA.links.unshift({n:n,t:title,u:url,id:id,img:img});
+  }else{
+    const l=DATA.links.find(x=>x.id===id);if(!l)return;
+    l.n=n;l.t=title;l.u=url;l.img=img;
+  }
+  CATS.forEach(c=>{
+    const arr=DATA.cats[c],i=arr.indexOf(id);
+    if(chosen.includes(c)&&i<0)arr.push(id);
+    if(!chosen.includes(c)&&i>=0)arr.splice(i,1);
+  });
+  closeEdit();markDirty();renderList();
+  setStatus('ghStatus','적용했어요. 맨 아래 ‘저장하기’를 눌러야 홈페이지에 반영돼요.','ok');
+}
+
+function delLink(id){
+  const l=DATA.links.find(x=>x.id===id);if(!l)return;
+  if(!confirm('이 링크를 삭제할까요?\n\n'+l.t))return;
+  DATA.links=DATA.links.filter(x=>x.id!==id);
+  CATS.forEach(c=>{DATA.cats[c]=DATA.cats[c].filter(x=>x!==id)});
+  if(editingId===id)closeEdit();
+  markDirty();renderList();
+  setStatus('ghStatus','삭제했어요. 맨 아래 ‘저장하기’를 눌러야 홈페이지에 반영돼요.','ok');
+}
+
+async function saveLinks(){
+  const token=$('ghToken').value.trim();
+  if(!token||!DATA){setStatus('ghStatus','토큰을 넣고 링크를 먼저 불러와 주세요.','err');return}
+  $('saveBtn').disabled=true;$('saveBtn').textContent='저장하는 중이에요…';
+  try{
+    const body={message:'픽미트립 링크 수정 (관리자 페이지)',content:textToB64(JSON.stringify(DATA,null,2)+'\n')};
+    if(sha)body.sha=sha;
+    const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/links.json',{
+      method:'PUT',
+      headers:Object.assign({'Content-Type':'application/json'},ghHeaders(token)),
+      body:JSON.stringify(body)
+    });
+    if(!r.ok)throw new Error(r.status===401||r.status===403?'auth':r.status===409?'conflict':'http'+r.status);
+    const j=await r.json();sha=j.content&&j.content.sha;
+    dirty=false;$('savebar').classList.remove('show');
+    setStatus('ghStatus','저장했어요. 홈페이지에 반영되기까지 1~2분쯤 걸릴 수 있어요.','ok');
+  }catch(e){
+    const msg=e.message==='auth'?'저장하지 못했어요. 토큰 권한(Contents: Read and write)을 확인해 주세요.'
+      :e.message==='conflict'?'저장하지 못했어요. 다른 곳에서 먼저 바뀐 것 같아요. 링크를 다시 불러온 뒤 수정해 주세요.'
+      :'저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+    setStatus('ghStatus',msg,'err');
+  }finally{
+    $('saveBtn').disabled=false;$('saveBtn').textContent='저장하기 (홈페이지에 반영)';
+  }
+}
+
+/* ---------- 분석 ---------- */
+function dayLabel(iso){const p=iso.split('-');return Number(p[1])+'/'+Number(p[2])}
+async function loadStats(){
+  const token=$('gcToken').value.trim();
+  if(!token){setStatus('gcStatus','GoatCounter API 토큰을 먼저 넣어 주세요.','err');return}
+  localStorage.setItem('pickmetrip-gc-token',token);
+  setStatus('gcStatus','분석을 불러오는 중이에요…');
+  const end=new Date();end.setMinutes(0,0,0);end.setHours(end.getHours()+1);
+  const start=new Date(end.getTime()-periodDays*24*3600*1000);
+  const qs='?start='+encodeURIComponent(start.toISOString())+'&end='+encodeURIComponent(end.toISOString());
+  const headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'};
+  try{
+    const [rTotal,rHits,rRefs]=await Promise.all([
+      fetch('https://pickmetrip.goatcounter.com/api/v0/stats/total'+qs,{headers:headers}),
+      fetch('https://pickmetrip.goatcounter.com/api/v0/stats/hits'+qs+'&limit=100',{headers:headers}),
+      fetch('https://pickmetrip.goatcounter.com/api/v0/stats/toprefs'+qs+'&limit=20',{headers:headers}).catch(()=>null)
+    ]);
+    if(rTotal.status===401||rHits.status===401||rTotal.status===403||rHits.status===403)throw new Error('auth');
+    if(!rTotal.ok||!rHits.ok)throw new Error('http');
+    const total=await rTotal.json(),hits=(await rHits.json()).hits||[];
+    let refs=[];try{if(rRefs&&rRefs.ok)refs=(await rRefs.json()).stats||[]}catch(e){}
+    const clicks=total.total_events||0;
+    const visits=Math.max(0,(total.total||0)-clicks);
+    const home=hits.find(h=>!h.event&&(h.path==='/'||h.path===''));
+    let days=[];
+    if(home&&Array.isArray(home.stats))days=home.stats.map(s=>({day:s.day,count:s.daily||0}));
+    if(!days.length&&Array.isArray(total.stats))days=total.stats.map(s=>({day:s.day,count:s.daily||0}));
+    days=days.slice(-periodDays);
+    const maxDay=Math.max(1,...days.map(d=>d.count));
+    const chart=days.length
+      ?'<div class="chart">'+days.map(d=>'<div class="bar"><span class="v">'+d.count+'</span><div class="col" style="height:'+Math.max(3,Math.round(d.count/maxDay*120))+'px"></div></div>').join('')+'</div>'
+       +'<div class="xlabels">'+days.map((d,i)=>'<span>'+(periodDays<=7||i%5===0||i===days.length-1?dayLabel(d.day):'')+'</span>').join('')+'</div>'
+      :'<p class="note">아직 날짜별 방문 기록이 없어요.</p>';
+    const events=hits.filter(h=>h.event).sort((a,b)=>b.count-a.count).slice(0,20);
+    const maxEv=Math.max(1,...events.map(h=>h.count));
+    const rank=events.length?events.map((h,i)=>{
+      let name=(h.title||h.path||'').replace(/^click-/,'').replace(/^channel-/,'채널 · ');
+      return '<div class="rank"><div class="rlabel"><b>'+(i+1)+'. '+esc(name)+'</b><span>'+h.count+'번</span></div>'
+        +'<div class="track"><div class="fill" style="width:'+Math.max(3,Math.round(h.count/maxEv*100))+'%"></div></div></div>';
+    }).join(''):'<p class="note">아직 링크 클릭 기록이 없어요.</p>';
+    /* 시간대별 방문/클릭 (0~23시 합산) */
+    const hourVisit=new Array(24).fill(0),hourClick=new Array(24).fill(0);
+    function addHourly(hit,arr){(hit.stats||[]).forEach(st=>{(st.hourly||[]).forEach((v,h)=>{if(h<24)arr[h]+=v||0})})}
+    if(home)addHourly(home,hourVisit);
+    hits.filter(h=>h.event).forEach(h=>addHourly(h,hourClick));
+    const maxHour=Math.max(1,...hourVisit,...hourClick);
+    const peakV=hourVisit.indexOf(Math.max(...hourVisit)),peakC=hourClick.indexOf(Math.max(...hourClick));
+    const hourChart='<div class="legend"><span><span class="sw" style="background:var(--sun)"></span>방문</span><span><span class="sw" style="background:var(--teal)"></span>링크 클릭</span></div>'
+      +'<div class="chart">'+hourVisit.map((v,h)=>'<div class="bar"><span class="v">'+(v||hourClick[h]?v+'/'+hourClick[h]:'')+'</span><div class="cols"><div class="col" style="height:'+Math.max(3,Math.round(v/maxHour*118))+'px"></div><div class="col ccol" style="height:'+Math.max(3,Math.round(hourClick[h]/maxHour*118))+'px"></div></div></div>').join('')+'</div>'
+      +'<div class="xlabels">'+hourVisit.map((v,h)=>'<span>'+(h%3===0?h+'시':'')+'</span>').join('')+'</div>'
+      +'<p class="note">방문이 가장 많은 시간은 '+peakV+'시('+hourVisit[peakV]+'번), 클릭이 가장 많은 시간은 '+peakC+'시('+hourClick[peakC]+'번)예요. 숫자는 방문/클릭 순서예요.</p>';
+    /* 유입 경로 */
+    const maxRef=Math.max(1,...refs.map(r=>r.count||0));
+    const refList=refs.length?refs.map(r=>{
+      let name=(r.name||'').trim();
+      if(!name)name='직접 주소 입력 · 알 수 없음';
+      name=name.replace(/^https?:\/\//,'');
+      return '<div class="rank"><div class="rlabel"><b>'+esc(name)+'</b><span>'+(r.count||0)+'번</span></div>'
+        +'<div class="track"><div class="fill" style="width:'+Math.max(3,Math.round((r.count||0)/maxRef*100))+'%"></div></div></div>';
+    }).join(''):'<p class="note">아직 유입 경로 기록이 없어요.</p>';
+    $('statsOut').innerHTML=
+      '<div class="bigstats"><div class="bigstat"><div class="num">'+visits+'</div><div class="lab">방문 수 (최근 '+periodDays+'일)</div></div>'
+      +'<div class="bigstat"><div class="num">'+clicks+'</div><div class="lab">링크 클릭 수</div></div></div>'
+      +'<h2 style="font-size:19px">날짜별 방문 수</h2>'+chart
+      +'<h2 style="font-size:19px;margin-top:22px">시간대별 방문 · 클릭</h2>'+hourChart
+      +'<h2 style="font-size:19px;margin-top:22px">링크 클릭 순위</h2>'+rank
+      +'<h2 style="font-size:19px;margin-top:22px">어디서 들어왔나요 (유입 경로)</h2>'+refList
+      +'<p class="note">검색어는 알 수 없어요. 구글·네이버 같은 검색 사이트가 검색어를 넘겨주지 않아서, 어디서 왔는지만 보이고 뭘 검색해서 왔는지는 보이지 않아요.</p>';
+    setStatus('gcStatus','최근 '+periodDays+'일 분석이에요.','ok');
+  }catch(e){
+    $('statsOut').innerHTML='';
+    setStatus('gcStatus',e.message==='auth'
+      ?'토큰이 맞지 않아요. GoatCounter에서 만든 API 토큰인지 확인해 주세요.'
+      :'브라우저에서 분석을 불러오지 못했어요. GoatCounter 대시보드에서 확인해 주세요: https://pickmetrip.goatcounter.com','err');
+  }
+}
+
+$('loadBtn').onclick=loadLinks;
+$('addBtn').onclick=()=>openEdit(null);
+$('applyBtn').onclick=applyEdit;
+$('cancelBtn').onclick=closeEdit;
+$('saveBtn').onclick=saveLinks;
+$('q').addEventListener('input',renderList);
+$('ghForget').onclick=()=>{localStorage.removeItem('pickmetrip-gh-token');$('ghToken').value='';setStatus('ghStatus','이 브라우저에서 GitHub 토큰을 지웠어요.','ok')};
+$('gcForget').onclick=()=>{localStorage.removeItem('pickmetrip-gc-token');$('gcToken').value='';setStatus('gcStatus','이 브라우저에서 GoatCounter 토큰을 지웠어요.','ok')};
+$('statsBtn').onclick=loadStats;
+$('p7').onclick=()=>{periodDays=7;$('p7').classList.add('on');$('p30').classList.remove('on');if($('gcToken').value.trim())loadStats()};
+$('p30').onclick=()=>{periodDays=30;$('p30').classList.add('on');$('p7').classList.remove('on');if($('gcToken').value.trim())loadStats()};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+const savedGh=localStorage.getItem('pickmetrip-gh-token');
+if(savedGh){$('ghToken').value=savedGh;loadLinks()}
+const savedGc=localStorage.getItem('pickmetrip-gc-token');
+if(savedGc){$('gcToken').value=savedGc;loadStats()}
+</script>
+</body></html>
