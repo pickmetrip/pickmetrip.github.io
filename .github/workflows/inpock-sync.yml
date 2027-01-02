@@ -1,0 +1,35 @@
+name: 인포크 자동 동기화
+
+"on":
+  schedule:
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inpock-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+
+      - name: 인포크 새 링크 확인해서 links.json에 추가
+        run: python3 scripts/inpock-sync.py --links links.json
+
+      - name: 변경이 있을 때만 커밋하고 푸시
+        run: |
+          if git diff --quiet -- links.json; then
+            echo "새 링크가 없어서 커밋하지 않아요."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links.json
+          git commit -m "인포크 새 링크 자동 동기화"
+          git push
