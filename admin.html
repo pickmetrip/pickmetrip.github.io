@@ -69,33 +69,35 @@ a{color:var(--teal);font-weight:700}
 details{margin-top:10px}summary{font-weight:800;cursor:pointer;padding:8px 0}
 ol{padding-left:22px}li{margin:6px 0}
 </style></head><body>
-<header><div class="in"><h1>픽미트립 관리자</h1><p>링크 추가·수정·삭제와 방문 분석을 여기서 해요.</p></div></header>
+<header><div class="in"><h1>픽미트립 관리자</h1><p>방문 분석과 링크 추가·수정·삭제를 여기서 해요.</p></div></header>
 <div class="wrap">
-
 <section>
-<h2>1. GitHub 토큰 넣기</h2>
-<p class="note">토큰은 이 휴대폰 브라우저에만 저장돼요. 다른 사람에게 알려주지 마세요.</p>
-<label for="ghToken">GitHub 토큰</label>
-<input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_... 또는 ghp_...">
-<div class="rowbtns">
-<button class="teal" id="loadBtn">링크 불러오기</button>
-<button id="ghForget">토큰 지우기</button>
+<h2>1. 방문 분석</h2>
+<p class="note">GoatCounter API 토큰을 넣으면 방문 수와 링크 클릭 순위를 숫자와 그래프로 보여줘요. 토큰은 이 브라우저에만 저장돼요.</p>
+<label for="gcToken">GoatCounter API 토큰</label>
+<input type="password" id="gcToken" autocomplete="off" placeholder="GoatCounter에서 만든 API 토큰">
+<div class="period">
+<button id="p7" class="on">최근 7일</button>
+<button id="p30">최근 30일</button>
 </div>
-<div class="status" id="ghStatus"></div>
-<details><summary>토큰 만드는 법</summary>
+<div class="rowbtns">
+<button class="teal" id="statsBtn">분석 보기</button>
+<button id="gcForget">토큰 지우기</button>
+</div>
+<div class="status" id="gcStatus"></div>
+<div id="statsOut"></div>
+<details><summary>GoatCounter 토큰 만드는 법</summary>
 <ol>
-<li>github.com에 로그인해요.</li>
-<li>오른쪽 위 프로필 사진 → Settings → 맨 아래 Developer settings로 가요.</li>
-<li>Personal access tokens → Fine-grained tokens → Generate new token을 눌러요.</li>
-<li>Repository access에서 Only select repositories를 고르고 pickmetrip.github.io 저장소만 선택해요.</li>
-<li>Permissions → Repository permissions → Contents를 Read and write로 바꿔요.</li>
-<li>Generate token을 누르고 나온 토큰을 복사해 위 칸에 붙여넣어요. (이 화면을 닫으면 다시 볼 수 없어요)</li>
+<li><a href="https://pickmetrip.goatcounter.com" target="_blank" rel="noopener">pickmetrip.goatcounter.com</a>에 로그인해요.</li>
+<li>위쪽 메뉴에서 내 아이디(ppmangchi@)를 누르고 API를 골라요.</li>
+<li>새 API 토큰을 만들어 복사해 위 칸에 붙여넣어요.</li>
 </ol></details>
+<p class="note">자세한 분석은 <a href="https://pickmetrip.goatcounter.com" target="_blank" rel="noopener">GoatCounter 대시보드</a>에서 볼 수 있어요.</p>
 </section>
 
 <section>
 <h2>2. 링크 관리</h2>
-<p class="note" id="listNote">먼저 위에서 링크를 불러와 주세요.</p>
+<p class="note" id="listNote">먼저 아래 3번에서 링크를 불러와 주세요.</p>
 <input type="search" id="q" placeholder="번호나 이름으로 찾기. 예: 106, 후쿠오카">
 <div class="rowbtns"><button class="primary" id="addBtn" disabled>＋ 새 링크 추가</button></div>
 
@@ -122,27 +124,24 @@ ol{padding-left:22px}li{margin:6px 0}
 </section>
 
 <section>
-<h2>3. 방문 분석</h2>
-<p class="note">GoatCounter API 토큰을 넣으면 방문 수와 링크 클릭 순위를 숫자와 그래프로 보여줘요. 토큰은 이 브라우저에만 저장돼요.</p>
-<label for="gcToken">GoatCounter API 토큰</label>
-<input type="password" id="gcToken" autocomplete="off" placeholder="GoatCounter에서 만든 API 토큰">
-<div class="period">
-<button id="p7" class="on">최근 7일</button>
-<button id="p30">최근 30일</button>
-</div>
+<h2>3. GitHub 토큰 넣기</h2>
+<p class="note">토큰은 이 휴대폰 브라우저에만 저장돼요. 다른 사람에게 알려주지 마세요.</p>
+<label for="ghToken">GitHub 토큰</label>
+<input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_... 또는 ghp_...">
 <div class="rowbtns">
-<button class="teal" id="statsBtn">분석 보기</button>
-<button id="gcForget">토큰 지우기</button>
+<button class="teal" id="loadBtn">링크 불러오기</button>
+<button id="ghForget">토큰 지우기</button>
 </div>
-<div class="status" id="gcStatus"></div>
-<div id="statsOut"></div>
-<details><summary>GoatCounter 토큰 만드는 법</summary>
+<div class="status" id="ghStatus"></div>
+<details><summary>토큰 만드는 법</summary>
 <ol>
-<li><a href="https://pickmetrip.goatcounter.com" target="_blank" rel="noopener">pickmetrip.goatcounter.com</a>에 로그인해요.</li>
-<li>위쪽 메뉴에서 내 아이디(ppmangchi@)를 누르고 API를 골라요.</li>
-<li>새 API 토큰을 만들어 복사해 위 칸에 붙여넣어요.</li>
+<li>github.com에 로그인해요.</li>
+<li>오른쪽 위 프로필 사진 → Settings → 맨 아래 Developer settings로 가요.</li>
+<li>Personal access tokens → Fine-grained tokens → Generate new token을 눌러요.</li>
+<li>Repository access에서 Only select repositories를 고르고 pickmetrip.github.io 저장소만 선택해요.</li>
+<li>Permissions → Repository permissions → Contents를 Read and write로 바꿔요.</li>
+<li>Generate token을 누르고 나온 토큰을 복사해 위 칸에 붙여넣어요. (이 화면을 닫으면 다시 볼 수 없어요)</li>
 </ol></details>
-<p class="note">자세한 분석은 <a href="https://pickmetrip.goatcounter.com" target="_blank" rel="noopener">GoatCounter 대시보드</a>에서 볼 수 있어요.</p>
 </section>
 </div>
 
