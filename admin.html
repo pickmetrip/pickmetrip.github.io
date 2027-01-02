@@ -97,7 +97,7 @@ ol{padding-left:22px}li{margin:6px 0}
 
 <section>
 <h2>2. 링크 관리</h2>
-<p class="note" id="listNote">먼저 아래 3번에서 링크를 불러와 주세요.</p>
+<p class="note" id="listNote">먼저 아래 4번에서 링크를 불러와 주세요.</p>
 <input type="search" id="q" placeholder="번호나 이름으로 찾기. 예: 106, 후쿠오카">
 <div class="rowbtns"><button class="primary" id="addBtn" disabled>＋ 새 링크 추가</button></div>
 
@@ -123,8 +123,28 @@ ol{padding-left:22px}li{margin:6px 0}
 <div id="list"></div>
 </section>
 
+
 <section>
-<h2>3. GitHub 토큰 넣기</h2>
+<h2>3. 알림 띠</h2>
+<p class="note" id="noticeNote">먼저 아래 4번에서 링크를 불러와 주세요. 홈페이지 첫 화면 위쪽에 문구가 왼쪽으로 흘러가요.</p>
+<div id="noticeList"></div>
+<div class="rowbtns"><button class="primary" id="addNoticeBtn" disabled>＋ 새 알림 추가</button></div>
+<div id="noticeEditBox" style="border:2px solid var(--sun);border-radius:16px;padding:16px;margin:14px 0;display:none;background:#fffaf5">
+<h2 id="noticeEditTitle">알림 수정</h2>
+<label for="nText">문구</label>
+<input type="text" id="nText" placeholder="예: 후쿠오카 투어 할인 소식">
+<label for="nUrl">링크 주소</label>
+<input type="text" id="nUrl" placeholder="https://... 또는 #categories">
+<div class="rowbtns">
+<button class="primary" id="applyNoticeBtn">이 내용으로 적용</button>
+<button id="cancelNoticeBtn">취소</button>
+</div>
+<p class="note">적용한 뒤에는 맨 아래 ‘저장하기’를 눌러야 홈페이지에 반영돼요. 알림이 하나도 없으면 띠가 안 보여요.</p>
+</div>
+</section>
+
+<section>
+<h2>4. GitHub 토큰 넣기</h2>
 <p class="note">토큰은 이 휴대폰 브라우저에만 저장돼요. 다른 사람에게 알려주지 마세요.</p>
 <label for="ghToken">GitHub 토큰</label>
 <input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_... 또는 ghp_...">
@@ -154,7 +174,7 @@ ol{padding-left:22px}li{margin:6px 0}
 const REPO='pickmetrip/pickmetrip.github.io';
 const CATS=['자쿠지·풀빌라','온천·료칸','국내 투어','국내 여행지','국내 맛집','해외 투어','해외 여행지','해외 맛집'];
 const $=id=>document.getElementById(id);
-let DATA=null, sha=null, dirty=false, editingId=null, periodDays=7;
+let DATA=null, sha=null, dirty=false, editingId=null, editingNotice=null, periodDays=7;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function setStatus(id,msg,kind){const el=$(id);el.textContent=msg;el.className='status show '+(kind||'')}
@@ -183,8 +203,9 @@ async function loadLinks(){
       setStatus('ghStatus','불러왔어요. 링크 '+DATA.links.length+'개예요.','ok');
     }
     CATS.forEach(c=>{if(!Array.isArray(DATA.cats[c]))DATA.cats[c]=[]});
+    if(!Array.isArray(DATA.notices))DATA.notices=[];
     dirty=false;$('savebar').classList.remove('show');
-    $('addBtn').disabled=false;renderList();
+    $('addBtn').disabled=false;$('addNoticeBtn').disabled=false;renderList();renderNotices();
   }catch(e){
     const msg=e.message==='auth'?'토큰이 맞지 않거나 권한이 없어요. 토큰과 Contents 권한(Read and write)을 확인해 주세요.'
       :e.message==='notfound'?'links.json을 찾지 못했어요. index.html, admin.html, links.json을 GitHub에 먼저 올려 주세요.'
@@ -260,6 +281,52 @@ function delLink(id){
   markDirty();renderList();
   setStatus('ghStatus','삭제했어요. 맨 아래 ‘저장하기’를 눌러야 홈페이지에 반영돼요.','ok');
 }
+
+
+/* ---------- 알림 띠 ---------- */
+function renderNotices(){
+  if(!DATA)return;
+  if(!Array.isArray(DATA.notices))DATA.notices=[];
+  $('noticeNote').textContent='알림 '+DATA.notices.length+'개가 홈페이지 첫 화면 위쪽에 왼쪽으로 흘러가요. 문구를 누르면 링크로 이동해요.';
+  $('noticeList').innerHTML=DATA.notices.length?DATA.notices.map((n,i)=>
+    '<div class="item"><div class="main"><div class="ttl">📢 '+esc(n.t)+'</div>'
+    +'<div class="meta">'+esc(n.u)+'</div></div>'
+    +'<div class="btns"><button class="small" data-nedit="'+i+'">수정</button>'
+    +'<button class="small danger" data-ndel="'+i+'">삭제</button></div></div>'
+  ).join(''):'<p class="note">알림이 없어요. 알림이 없으면 홈페이지에 띠가 안 보여요.</p>';
+  document.querySelectorAll('[data-nedit]').forEach(b=>b.onclick=()=>openNoticeEdit(Number(b.dataset.nedit)));
+  document.querySelectorAll('[data-ndel]').forEach(b=>b.onclick=()=>delNotice(Number(b.dataset.ndel)));
+}
+function openNoticeEdit(i){
+  editingNotice=i;
+  const n=i==null?{t:'',u:''}:DATA.notices[i];
+  if(!n)return;
+  $('noticeEditTitle').textContent=i==null?'새 알림 추가':'알림 수정';
+  $('nText').value=n.t||'';$('nUrl').value=n.u||'';
+  $('noticeEditBox').style.display='block';
+  $('noticeEditBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeNoticeEdit(){editingNotice=null;$('noticeEditBox').style.display='none'}
+function applyNoticeEdit(){
+  const t=$('nText').value.trim(),u=$('nUrl').value.trim();
+  if(!t){alert('문구를 적어 주세요.');return}
+  if(!/^(https?:\/\/|#)/.test(u)){alert('링크는 https:// 로 시작하거나 #categories 처럼 적어 주세요.');return}
+  if(editingNotice==null)DATA.notices.push({t:t,u:u});
+  else DATA.notices[editingNotice]={t:t,u:u};
+  closeNoticeEdit();markDirty();renderNotices();
+  setStatus('ghStatus','알림을 적용했어요. 맨 아래 ‘저장하기’를 눌러야 홈페이지에 반영돼요.','ok');
+}
+function delNotice(i){
+  const n=DATA.notices[i];if(!n)return;
+  if(!confirm('이 알림을 삭제할까요?\n\n'+n.t))return;
+  DATA.notices.splice(i,1);
+  if(editingNotice===i)closeNoticeEdit();
+  markDirty();renderNotices();
+  setStatus('ghStatus','알림을 삭제했어요. 맨 아래 ‘저장하기’를 눌러야 홈페이지에 반영돼요.','ok');
+}
+$('addNoticeBtn').onclick=()=>openNoticeEdit(null);
+$('applyNoticeBtn').onclick=applyNoticeEdit;
+$('cancelNoticeBtn').onclick=closeNoticeEdit;
 
 async function saveLinks(){
   const token=$('ghToken').value.trim();
