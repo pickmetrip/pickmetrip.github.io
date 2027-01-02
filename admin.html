@@ -82,7 +82,6 @@ ol{padding-left:22px}li{margin:6px 0}
 </div>
 <div class="rowbtns">
 <button class="teal" id="statsBtn">분석 보기</button>
-<button id="gcForget">토큰 지우기</button>
 </div>
 <div class="status" id="gcStatus"></div>
 <div id="statsOut"></div>
@@ -445,7 +444,6 @@ $('cancelBtn').onclick=closeEdit;
 $('saveBtn').onclick=saveLinks;
 $('q').addEventListener('input',renderList);
 $('ghForget').onclick=()=>{localStorage.removeItem('pickmetrip-gh-token');$('ghToken').value='';setStatus('ghStatus','이 브라우저에서 GitHub 토큰을 지웠어요.','ok')};
-$('gcForget').onclick=()=>{localStorage.removeItem('pickmetrip-gc-token');$('gcToken').value='';setStatus('gcStatus','이 브라우저에서 GoatCounter 토큰을 지웠어요.','ok')};
 $('statsBtn').onclick=loadStats;
 $('p7').onclick=()=>{periodDays=7;$('p7').classList.add('on');$('p30').classList.remove('on');if($('gcToken').value.trim())loadStats()};
 $('p30').onclick=()=>{periodDays=30;$('p30').classList.add('on');$('p7').classList.remove('on');if($('gcToken').value.trim())loadStats()};
