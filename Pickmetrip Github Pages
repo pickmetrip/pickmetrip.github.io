@@ -365,9 +365,9 @@ const CATMETA={
 '해외 맛집':{en:'OVERSEAS FOOD',emoji:'🍜',img:'https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2024/11/27/7n78/f365RDKpxy.jpg',desc:'후쿠오카 야키토리·가이세키처럼 여행의 맛'},
 '해외 여행지':{en:'OVERSEAS',emoji:'🏖️',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Nha_Trang_Beach_5.jpg/1280px-Nha_Trang_Beach_5.jpg',desc:'나트랑 바다부터 오사카·후쿠오카 숙소까지'}};
 const HEROES=[
-{from:5,to:11,items:[{badge:'🌅 아침 · 후지산',img:'hero/morning1.webp'},{badge:'🌅 아침 · 제주',img:'hero/morning2.webp'},{badge:'🌅 아침 · 경주',img:'hero/morning3.webp'}]},
-{from:11,to:17,items:[{badge:'☀️ 점심 · 베트남 바다',img:'hero/lunch1.webp'},{badge:'☀️ 점심 · 대만 거리음식',img:'hero/lunch2.webp'},{badge:'☀️ 점심 · 후쿠오카 라멘',img:'hero/lunch3.webp'}]},
-{from:17,to:29,items:[{badge:'🌆 저녁 · 교토',img:'hero/evening1.webp'},{badge:'🌆 저녁 · 온천 료칸',img:'hero/evening2.webp'},{badge:'🌆 저녁 · 부산 야경',img:'hero/evening3.webp'}]}];
+{from:5,to:11,items:[{badge:'🌅 아침 · 후지산',img:'./morning1.webp'},{badge:'🌅 아침 · 제주',img:'./morning2.webp'},{badge:'🌅 아침 · 경주',img:'./morning3.webp'}]},
+{from:11,to:17,items:[{badge:'☀️ 점심 · 베트남 바다',img:'./lunch1.webp'},{badge:'☀️ 점심 · 대만 거리음식',img:'./lunch2.webp'},{badge:'☀️ 점심 · 후쿠오카 라멘',img:'./lunch3.webp'}]},
+{from:17,to:29,items:[{badge:'🌆 저녁 · 교토',img:'./evening1.webp'},{badge:'🌆 저녁 · 온천 료칸',img:'./evening2.webp'},{badge:'🌆 저녁 · 부산 야경',img:'./evening3.webp'}]}];
 const LANGS=[['ko','한국어'],['en','English'],['ja','日本語'],['zh','简体中文'],['tw','繁體中文（台灣）'],['vi','Tiếng Việt'],['th','ไทย']];
 const I18N={
 ko:{disc:'이 페이지와 연결된 링크는 제휴 마케팅 활동의 일환으로, 구매가 발생하면 일정액의 수수료를 제공 받습니다. 가격과 일정은 예약 시점에 따라 달라질 수 있으니 예약 페이지에서 최종 확인해 주세요.',title:'떠나고 싶은 순간,<br><span class="hl">픽미트립</span>',sub:'감성 숙소부터 해외여행, 특별한 투어까지.<br>좋은 점도 아쉬운 점도 솔직하게 골라서 소개해요.',profile:'프로필 링크에서 보기 →',cats:'분류별 상품 링크 보기',searchLabel:'🔎 번호·이름으로 링크 검색',ph:'릴스 번호나 여행지 이름. 예: 106 또는 후쿠오카',search:'검색',hint:'인스타 릴스에 적힌 번호를 넣으면 해당 링크가 바로 나와요. 1~40번도 검색할 수 있어요.',none:'찾는 링크가 없어요. 번호나 다른 이름으로 다시 검색해 보세요.',picks:'여행은 인생!<span class="indent">이번엔 어디?</span>',picksLead:'자쿠지·풀빌라부터 해외 투어까지, 분류를 골라 상품 링크를 한 번에 보세요.',view:'이 분류 보기 →',links:'링크',catsTitle:'분류별로 골라보는<br>상품 링크',catsLead:'한 링크가 여러 분류에 함께 나올 수 있어요.',how:'픽미트립, 이렇게 보세요',chan:'픽미트립 만나러 가기',chanLead:'릴스로 보고, 블로그에서 깊게 보고, 쿠팡에서 국내 투어 예약하고, 크리에이터샵에서 여행소품 골라요.',manifesto:'여행지 고르는 게 제일 어려우니까요. 픽미트립은 사진만 예쁜 곳이 아니라, <span class="hl">다녀와서 후회 없을 곳</span>을 골라요.',pick:'어디 갈지 못 정했다면',dice:'🎲 여행지 골라줘',dice2:'🎲 다른 곳도 골라줘',pickNote:'마음에 드는 곳이 나오면 결과 카드를 눌러 그 여행지 링크를 바로 보세요.',foot:'국내·해외 여행과 투어, 맛집까지 소개해요',fab:'💬 문의하기',faq:'문의하기',copied:'메일 주소가 복사됐어요: ppmangchi@naver.com'},
