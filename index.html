@@ -273,7 +273,7 @@ button:active{color:#fff}
 .ticker a{display:inline-flex;align-items:center;gap:8px;padding:10px 28px;font-size:14.5px;font-weight:800;color:#fff;white-space:nowrap}
 .ticker a::before{content:"📢"}
 .ticker a:hover,.ticker a:focus{text-decoration:underline}
-@media (prefers-reduced-motion:reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+@media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker-track{animation:none;flex-wrap:nowrap;width:max-content}}
 </style></head><body>
 <div class="topbar"><div class="wrap">
 <div class="topbar-in"><div class="profile"><img src="https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610645746.webp" alt="픽미트립 프로필" onerror="this.remove()"></div><nav class="langs" id="langs" aria-label="Language"></nav></div>
